@@ -2,7 +2,6 @@
 
 namespace AssetFeed\StatamicAiDetector;
 
-use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 
 /** One request to the AssetFeed AI detector per check. The text is sent and forgotten: nothing is stored. */
@@ -42,9 +41,11 @@ final class Detector
         try {
             $response = Http::withHeaders(['X-Api-Token' => $key, 'User-Agent' => self::USER_AGENT])
                 ->acceptJson()
+                ->withoutRedirecting() // a redirect would carry the API key to another host
+                ->connectTimeout(10)
                 ->timeout((int) config('statamic-ai-detector.timeout'))
                 ->post($endpoint, ['text' => $text]);
-        } catch (ConnectionException) {
+        } catch (\Throwable) {
             return $this->failure(502, 'Could not reach the AI detector.');
         }
 
