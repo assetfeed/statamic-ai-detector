@@ -25,24 +25,19 @@ Optional config: `php artisan vendor:publish --tag=statamic-ai-detector-config`
 ## What you get
 
 - A **Check for AI writing** button in the Bard toolbar, and a bar under the field with the AI share, Recheck and a marks switch.
-- Marks: orange is likely AI, amber unsure, green likely human. Hover one to see its score.
+- Marks: orange is likely AI, amber unsure, green likely human.
 - Checking leaves the entry, its revisions and the editor alone.
-- Your key is used on the server only.
+- Editor text is sent to api.assetfeed.com with your key. The key stays on the server and the plugin stores nothing.
 
 ## Tested
 
-- Run live on Statamic 6.44.2 (Laravel 13.45.0), PHP 8.4.27, Chrome, against the real API. Needs Statamic 6 and PHP 8.2+.
-- 21 Pest tests and 3 JS tests pass.
+- Run live on Statamic 6, PHP 8.4, Chrome, real API. Needs Statamic 6 and PHP 8.2+.
 - Collection entries only. English only, 50 words minimum.
 - Not tried: Statamic 5, Eloquent driver, multisite, Replicator or Grid sets, Live Preview.
 
-## Security
-
-`POST <cp>/ai-detector/check`: control panel login, CSRF token, POST only, and edit rights on the entry.
-
 ## Links
 
-[Plans](https://assetfeed.com/pricing?utm_source=statamic-plugin&utm_medium=readme) · [Privacy policy](https://assetfeed.com/privacy-policy?utm_source=statamic-plugin&utm_medium=readme) · [API keys](https://assetfeed.com/api-keys?utm_source=statamic-plugin&utm_medium=readme)
+[Plans](https://assetfeed.com/pricing?utm_source=statamic-plugin&utm_medium=readme) · [Privacy policy](https://assetfeed.com/privacy-policy?utm_source=statamic-plugin&utm_medium=readme)
 
 ## Development
 
